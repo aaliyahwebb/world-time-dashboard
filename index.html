@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Time Dashboard</title>
+<style>
+body{font-family:Arial;background:#e0e7ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+select,button{width:100%;padding:12px;margin:9px 0;box-sizing:border-box}
+button{background:#4338ca;color:white;border:0;cursor:pointer}
+li{padding:15px;background:#eef2ff;margin:9px 0;border-radius:7px}
+.time{font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>World Time Dashboard</h1>
+<select id="zone">
+<option value="Asia/Dhaka">Dhaka</option>
+<option value="Asia/Tokyo">Tokyo</option>
+<option value="Asia/Dubai">Dubai</option>
+<option value="Asia/Kolkata">Kolkata</option>
+<option value="Europe/London">London</option>
+<option value="Europe/Paris">Paris</option>
+<option value="America/New_York">New York</option>
+<option value="America/Los_Angeles">Los Angeles</option>
+<option value="Australia/Sydney">Sydney</option>
+</select>
+<button id="add">Add Time Zone</button>
+<ul id="list"></ul>
+</main>
+<script>
+const zone=document.getElementById("zone");
+const list=document.getElementById("list");
+let zones=["Asia/Dhaka","Asia/Tokyo","Europe/London"];
+
+function render(){
+list.innerHTML="";
+const now=new Date();
+zones.forEach((name,index)=>{
+const li=document.createElement("li");
+const title=document.createElement("strong");
+title.textContent=name.replace("_"," ");
+const time=document.createElement("div");
+time.className="time";
+time.textContent=new Intl.DateTimeFormat("en-GB",{
+timeZone:name,
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit",
+hour12:true
+}).format(now);
+const date=document.createElement("p");
+date.textContent=new Intl.DateTimeFormat("en-US",{
+timeZone:name,
+dateStyle:"full"
+}).format(now);
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+zones.splice(index,1);
+render();
+};
+li.append(title,time,date,del);
+list.append(li);
+});
+}
+document.getElementById("add").onclick=()=>{
+if(zones.includes(zone.value))return;
+zones.push(zone.value);
+render();
+};
+render();
+setInterval(render,1000);
+</script>
+</main>
+</body>
+</html>
