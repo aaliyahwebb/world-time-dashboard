@@ -10,3 +10,5 @@ A simple tool for checking times around the world.
 
 ## Purpose
 To make international time checking easier.
+## Usage
+Check local times in different time zones to compare international schedules.
