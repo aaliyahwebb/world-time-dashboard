@@ -12,3 +12,5 @@ A simple tool for checking times around the world.
 To make international time checking easier.
 ## Usage
 Check local times in different time zones to compare international schedules.
+## Example
+Inspect an image with dimensions of 1920 by 1080 pixels.
