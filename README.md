@@ -14,3 +14,5 @@ To make international time checking easier.
 Check local times in different time zones to compare international schedules.
 ## Example
 Inspect an image with dimensions of 1920 by 1080 pixels.
+## Project Goals
+Simplify comparisons between international time zones.
