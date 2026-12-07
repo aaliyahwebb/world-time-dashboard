@@ -19,3 +19,5 @@ Simplify comparisons between international time zones.
 ## Key Benefits
 - Convenient time comparisons
 - Better international scheduling
+## Future Improvements
+- Support additional city time zones.
