@@ -21,3 +21,5 @@ Simplify comparisons between international time zones.
 - Better international scheduling
 ## Future Improvements
 - Support additional city time zones.
+## Usage Tips
+Consider daylight saving time when comparing locations.
