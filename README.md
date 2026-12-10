@@ -23,3 +23,5 @@ Simplify comparisons between international time zones.
 - Support additional city time zones.
 ## Usage Tips
 Consider daylight saving time when comparing locations.
+## Testing Checklist
+- [ ] Verify displayed times for different locations.
